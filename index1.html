@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="bn">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সাধারণ ক্যালকুলেটর</title>
+    <!-- Tailwind CSS for styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap');
+
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+
+    <div class="calculator w-full max-w-sm bg-white p-6 rounded-3xl shadow-xl border-4 border-gray-200">
+        <!-- Display screen -->
+        <input type="text" id="display"
+            class="w-full h-20 text-4xl text-right p-4 mb-4 rounded-xl border-4 border-gray-300 bg-gray-900 text-white font-mono tracking-wide"
+            value="0" disabled>
+
+        <!-- Buttons -->
+        <div class="grid grid-cols-4 gap-3">
+            <button
+                class="btn operator bg-gray-200 text-gray-800 text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="AC">AC</button>
+            <button
+                class="btn operator bg-gray-200 text-gray-800 text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="+/-">+/-</button>
+            <button
+                class="btn operator bg-gray-200 text-gray-800 text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="%">%</button>
+            <button
+                class="btn operator bg-orange-500 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="/">÷</button>
+
+            <button
+                class="btn number bg-gray-700 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="7">7</button>
+            <button
+                class="btn number bg-gray-700 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="8">8</button>
+            <button
+                class="btn number bg-gray-700 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="9">9</button>
+            <button
+                class="btn operator bg-orange-500 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="*">×</button>
+
+            <button
+                class="btn number bg-gray-700 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="4">4</button>
+            <button
+                class="btn number bg-gray-700 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="5">5</button>
+            <button
+                class="btn number bg-gray-700 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="6">6</button>
+            <button
+                class="btn operator bg-orange-500 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="-">-</button>
+
+            <button
+                class="btn number bg-gray-700 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="1">1</button>
+            <button
+                class="btn number bg-gray-700 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="2">2</button>
+            <button
+                class="btn number bg-gray-700 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="3">3</button>
+            <button
+                class="btn operator bg-orange-500 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="+">+</button>
+
+            <button
+                class="btn number col-span-2 bg-gray-700 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="0">0</button>
+            <button
+                class="btn number bg-gray-700 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value=".">.</button>
+            <button
+                class="btn equal-sign bg-blue-600 text-white text-2xl py-5 rounded-2xl shadow-md transform transition-transform duration-200 hover:scale-105 active:scale-95"
+                data-value="=">=</button>
+        </div>
+    </div>
+    <script src="./js/script.js"></script>
+</body>
+
+</html>
