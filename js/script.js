@@ -14,6 +14,18 @@ document.addEventListener('DOMContentLoaded', () => {
     buttons.forEach(button => {
         button.addEventListener('click', (event) => {
             const value = event.target.getAttribute('data-value');
+            const isNumber = !isNaN(parseFloat(value)) || value === '.';
+
+            // যদি ডিসপ্লেতে 'Error' থাকে তবে তা পরিষ্কার করবে
+            if (display.value === 'Error') {
+                if (isNumber || value === 'AC') {
+                    currentInput = '0';
+                    updateDisplay(currentInput);
+                } else {
+                    // Error অবস্থায় অপারেটর বা সমান বোতাম চাপলে কিছু হবে না
+                    return;
+                }
+            }
 
             // All Clear (AC) বোতামের লজিক
             if (value === 'AC') {
@@ -27,8 +39,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // ধনাত্মক বা ঋণাত্মক করার (plus/minus) লজিক
             if (value === '+/-') {
-                currentInput = (parseFloat(currentInput) * -1).toString();
-                updateDisplay(currentInput);
+                if (currentInput !== '0') {
+                    currentInput = (parseFloat(currentInput) * -1).toString();
+                    updateDisplay(currentInput);
+                }
                 return;
             }
 
@@ -41,13 +55,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // অপারেটর বোতামের (+, -, *, /) লজিক
             if (value === '+' || value === '-' || value === '*' || value === '/') {
-                if (operator && waitForSecondOperand) {
+                // যদি আগে কোনো অপারেটর চেপে থাকে, তাহলে আগেরটা বাদ দিয়ে নতুনটা সেট করবে
+                if (firstOperand !== null && operator && waitForSecondOperand) {
                     operator = value;
                     return;
                 }
+
                 if (firstOperand === null) {
                     firstOperand = parseFloat(currentInput);
                 } else if (operator) {
+                    // যদি আগের গণনা থাকে, তাহলে তা সম্পন্ন করবে
                     const result = performCalculation(operator, firstOperand, parseFloat(currentInput));
                     currentInput = String(result);
                     firstOperand = result;
@@ -60,8 +77,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
             // সমান (=) বোতামের লজিক
             if (value === '=') {
-                if (operator && firstOperand !== null) {
-                    const result = performCalculation(operator, firstOperand, parseFloat(currentInput));
+                if (operator && firstOperand !== null && !waitForSecondOperand) {
+                    const secondOperand = parseFloat(currentInput);
+                    const result = performCalculation(operator, firstOperand, secondOperand);
                     // ফলাফল যদি Error হয় বা NaN হয়, তা সঠিকভাবে ডিসপ্লেতে দেখানো
                     if (result === 'Error') {
                         currentInput = result;
@@ -72,26 +90,30 @@ document.addEventListener('DOMContentLoaded', () => {
                     }
                     firstOperand = null;
                     operator = null;
-                    waitForSecondOperand = false;
+                    waitForSecondOperand = true;
                     updateDisplay(currentInput);
                 }
                 return;
             }
 
             // সংখ্যা এবং দশমিক বোতামের লজিক
-            if (waitForSecondOperand) {
-                currentInput = value;
-                waitForSecondOperand = false;
-            } else {
-                if (currentInput === '0' && value !== '.') {
+            if (isNumber) {
+                if (waitForSecondOperand) {
+                    // যদি দ্বিতীয় সংখ্যা ইনপুট দেওয়ার জন্য অপেক্ষা করা হয়
                     currentInput = value;
-                } else if (value === '.' && currentInput.includes('.')) {
-                    // যদি একটি দশমিক ইতিমধ্যে থাকে, তাহলে কিছু করবে না
+                    waitForSecondOperand = false;
                 } else {
-                    currentInput += value;
+                    if (currentInput === '0' && value !== '.') {
+                        // যদি প্রথম ইনপুট '0' হয় এবং সেটি দশমিক না হয়
+                        currentInput = value;
+                    } else if (value === '.' && currentInput.includes('.')) {
+                        // যদি একটি দশমিক ইতিমধ্যে থাকে, তাহলে কিছু করবে না
+                    } else {
+                        currentInput += value;
+                    }
                 }
+                updateDisplay(currentInput);
             }
-            updateDisplay(currentInput);
         });
     });
 
